@@ -106,17 +106,6 @@
     pointer-events: none;
   }
 
-  .window-label {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    opacity: 0.8;
-  }
-  .window-label::before { content: '// '; opacity: 0.5; }
-
   /* ── HERO ── */
   #hero { min-height: 100vh; }
   .section-window { container-type: inline-size; }
@@ -410,7 +399,6 @@
 <!-- ── HERO ── -->
 <section id="hero">
   <div class="section-window">
-    <div class="window-label">init.portfolio</div>
     <div class="hero-name reveal">Albert He</div>
     <div class="hero-title reveal" style="transition-delay:0.1s">Electrical Engineer · Power Electronics · Robotics</div>
     <p class="hero-sub reveal" style="transition-delay:0.2s">
@@ -423,7 +411,6 @@
 <!-- ── ABOUT ── -->
 <section id="about">
   <div class="section-window">
-    <div class="window-label">profile.load()</div>
     <div class="about-grid">
       <div style="display:flex;justify-content:center;">
         <!-- PLACEHOLDER: put your profile photo at images/profile.jpg -->
@@ -438,7 +425,7 @@
           Passionate about pushing the boundaries of what hardware can do — from precision analog design to RF and mixed-signal systems. Always looking to collaborate on projects that matter.
         </p>
         <div class="tags stagger reveal" style="transition-delay:0.3s">
-          <span class="tag">B.S. Electrical Engineering · UIUC</span>
+          <span class="tag">B.S. Computer Engineering · UIUC</span>
           <span class="tag">Class of 2028</span>
           <span class="tag">Open to Work</span>
         </div>
@@ -488,89 +475,68 @@
 </style>
 <section id="experience">
   <div class="section-window">
-    <div class="window-label">experience.log</div>
     <h2 class="section-heading reveal">Experience</h2>
     <div class="stagger">
 
-      <!-- SpaceX -->
+      <!-- Boston Dynamics -->
       <div class="exp-item" style="--exp-color:#e8e8e8;--exp-glow:rgba(232,232,232,0.15);--tag-color:#aad4f5;">
         <div class="exp-dot" style="background:#000;">
           <!-- PLACEHOLDER: put the SpaceX logo at images/spacex.png -->
           <img src="images/spacex.png" alt="SpaceX" style="width:100%;height:100%;object-fit:contain;padding:4px;border-radius:6px;" />
         </div>
-        <div class="exp-role">Incoming Electrical Engineering Intern</div>
-        <div class="exp-co">SpaceX · Internship</div>
-        <div class="exp-meta">May 2026 – Aug 2026 · 4 mos · Austin, TX · On-site</div>
+        <div class="exp-role">Electrical Engineering Intern</div>
+        <div class="exp-co">Boston Dynamics · Internship</div>
+        <div class="exp-meta">July 2026 – December 2026 · 5 mos · Waltham, MA · On-site</div>
         <div class="exp-desc">
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.35rem;">
-            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Electrical Hardware Development <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Starlink · V5 Gateway</span></li>
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span> Motor Drive & High-Speed Digital <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Atlas Actuation</span></li>
           </ul>
         </div>
         <div class="exp-tags">
-          <span class="exp-tag">Incoming</span>
+          <span class="exp-tag">Altium Designer</span>
+          <span class="exp-tag">Power Switching Devices</span>
+          <span class="exp-tag">Three-Phase Inverter</span>
+          <span class="exp-tag">Ethernet Magnetics</span>
         </div>
       </div>
 
-      <!-- Blue Origin -->
+      <!-- Sorcerer -->
       <div class="exp-item" style="--exp-color:#e8e8e8;--exp-glow:rgba(232,232,232,0.15);--tag-color:#aad4f5;">
         <div class="exp-dot" style="background:#03213a;">
           <!-- PLACEHOLDER: put the Blue Origin logo at images/blue-origin.png -->
           <img src="images/blue-origin.png" alt="Blue Origin" style="width:100%;height:100%;object-fit:contain;padding:4px;border-radius:6px;" />
         </div>
-        <div class="exp-role">Electrical Systems Engineering Intern</div>
-        <div class="exp-co">Blue Origin · Internship</div>
-        <div class="exp-meta">Jan 2026 – Apr 2026 · 4 mos · Cape Canaveral, FL · On-site</div>
+        <div class="exp-role">Electrical Engineering Intern</div>
+        <div class="exp-co">Sorcerer Corporation (YC S24) · Internship</div>
+        <div class="exp-meta">Jan 2026 – May 2026 · 4 mos · San Francisco, CA · On-site</div>
         <div class="exp-desc">
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.35rem;">
-            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Command & Data Handling (C&DH) Avionics <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;In-Space Systems · Blue Ring</span></li>
-            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Mixed-Signal Electronics <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Lunar Permanence · Transfer Stage</span></li>
-            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>RF Communication System Test (EGSE) <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Lunar Permanence · MK2 Lander</span></li>
-            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>System Test & Automation Controls (EGSE) <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Lunar Permanence · MK2 Lander</span></li>
-            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Avionics & Power Systems <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;New Shepard · Propulsion Module</span></li>
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Avionics<span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Radiosonde Weather Balloon</span></li>
           </ul>
         </div>
         <div class="exp-tags">
           <span class="exp-tag">Altium Designer</span>
-          <span class="exp-tag">Opto-Electronics PCB Design</span>
           <span class="exp-tag">Mixed-Signal PCB Design</span>
-          <span class="exp-tag">Isolated DC/DC Converters</span>
           <span class="exp-tag">DC/DC Converters</span>
           <span class="exp-tag">PCB Design</span>
-          <span class="exp-tag">LTSpice</span>
-          <span class="exp-tag">Mathcad</span>
-          <span class="exp-tag">MATLAB</span>
           <span class="exp-tag">Ethernet</span>
-          <span class="exp-tag">Fiber Optic Networks</span>
-          <span class="exp-tag">PLC Allen Bradley</span>
-          <span class="exp-tag">Rockwell Studio 5000</span>
-          <span class="exp-tag">PLC Programming</span>
-          <span class="exp-tag">OrCAD PSpice</span>
-          <span class="exp-tag">LTpowerCAD</span>
-          <span class="exp-tag">Simulink</span>
-          <span class="exp-tag">Allspice</span>
-          <span class="exp-tag">Git</span>
-          <span class="exp-tag">GitLab</span>
           <span class="exp-tag">VS Code</span>
           <span class="exp-tag">HV Electrical Design</span>
-          <span class="exp-tag">Lithium-ion Batteries</span>
-          <span class="exp-tag">Battery Modelling</span>
-          <span class="exp-tag">Electrical Power Systems</span>
-          <span class="exp-tag">Wire Harnessing</span>
         </div>
       </div>
 
-      <!-- John Deere -->
+      <!-- AT&T -->
       <div class="exp-item" style="--exp-color:#e8e8e8;--exp-glow:rgba(232,232,232,0.15);--tag-color:#aad4f5;">
         <div class="exp-dot" style="background:#000;">
           <!-- PLACEHOLDER: put the John Deere logo at images/john-deere.png -->
           <img src="images/john-deere.png" alt="John Deere" style="width:100%;height:100%;object-fit:contain;padding:4px;border-radius:6px;" />
         </div>
-        <div class="exp-role">Product Engineering Intern</div>
-        <div class="exp-co">John Deere · Internship</div>
-        <div class="exp-meta">May 2025 – Aug 2025 · 4 mos · Fargo, ND · On-site</div>
+        <div class="exp-role">Network & Systems Intern</div>
+        <div class="exp-co">AT&T · Internship</div>
+        <div class="exp-meta">May 2025 – Aug 2025 · 4 mos · Middletown, NJ · On-site</div>
         <div class="exp-desc">
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.35rem;">
-            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Power Electronics <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;High-Voltage Traction Inverter</span></li>
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Network Engineering <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;International Optical Ethernet Wide Area Network </span></li>
           </ul>
         </div>
         <div class="exp-tags">
@@ -592,43 +558,18 @@
 <!-- ── PROJECTS ── -->
 <section id="projects">
   <div class="section-window">
-    <div class="window-label">projects.render()</div>
     <h2 class="section-heading reveal">Projects</h2>
     <div class="projects-grid stagger">
       <div class="project-card">
-        <div class="project-icon">⚡</div>
-        <div class="project-name">FPGA Neural Accelerator</div>
-        <div class="project-desc">Implemented a pipelined matrix multiplier on Xilinx Artix-7 for real-time inference at 100 MHz with 8-bit fixed-point arithmetic.</div>
-        <div class="project-stack"><span class="stack-pill">VHDL</span><span class="stack-pill">Vivado</span><span class="stack-pill">Python</span></div>
-      </div>
-      <div class="project-card">
-        <div class="project-icon">📡</div>
-        <div class="project-name">SDR Spectrum Analyzer</div>
-        <div class="project-desc">Built a software-defined radio spectrum analyzer using RTL-SDR and GNU Radio. Displays 20 MHz bandwidth with real-time FFT waterfall.</div>
-        <div class="project-stack"><span class="stack-pill">GNU Radio</span><span class="stack-pill">Python</span><span class="stack-pill">RTL-SDR</span></div>
-      </div>
-      <div class="project-card">
-        <div class="project-icon">🔋</div>
-        <div class="project-name">BMS for Li-Ion Pack</div>
-        <div class="project-desc">Designed a 4S battery management system with cell balancing, SOC estimation via Coulomb counting, and CAN bus telemetry.</div>
-        <div class="project-stack"><span class="stack-pill">STM32</span><span class="stack-pill">CAN</span><span class="stack-pill">KiCad</span></div>
-      </div>
-      <div class="project-card">
-        <div class="project-icon">🤖</div>
-        <div class="project-name">Autonomous Line Follower</div>
-        <div class="project-desc">Designed a PID-controlled robot with IR array sensing, achieving sub-5 ms control loop latency on a custom 2-layer PCB.</div>
-        <div class="project-stack"><span class="stack-pill">C</span><span class="stack-pill">ATmega</span><span class="stack-pill">Eagle</span></div>
-      </div>
-      <div class="project-card">
         <div class="project-icon">🌡</div>
-        <div class="project-name">IoT Environmental Monitor</div>
+        <div class="project-name">Data Acquisition PCBs</div>
         <div class="project-desc">Multi-sensor node with MQTT over WiFi for temperature, humidity, PM2.5, and CO₂. OTA firmware updates via ESP-IDF.</div>
         <div class="project-stack"><span class="stack-pill">ESP32</span><span class="stack-pill">MQTT</span><span class="stack-pill">FreeRTOS</span></div>
       </div>
       <div class="project-card">
         <div class="project-icon">🔬</div>
-        <div class="project-name">Analog Front-End Design</div>
-        <div class="project-desc">Low-noise amplifier and anti-aliasing filter chain for a biomedical ECG acquisition system with 24-bit ADC integration.</div>
+        <div class="project-name">Steering Wheel PCB</div>
+        <div class="project-desc">Interfaces with rotary and load cell encoders to feed data for real-time torque vectoring and regenerative braking algorithms</div>
         <div class="project-stack"><span class="stack-pill">LTSpice</span><span class="stack-pill">Op-Amp</span><span class="stack-pill">PCB</span></div>
       </div>
     </div>
@@ -638,7 +579,6 @@
 <!-- ── SKILLS ── -->
 <section id="skills">
   <div class="section-window">
-    <div class="window-label">skills.map()</div>
     <h2 class="section-heading reveal">Skills</h2>
     <div class="skills-grid stagger">
       <div class="skill-group">
@@ -713,7 +653,6 @@
 <!-- ── CONNECT ── -->
 <section id="connect">
   <div class="section-window" style="text-align:center;">
-    <div class="window-label">connect.init()</div>
     <h2 class="section-heading reveal" style="display:block;text-align:center;">Let's Connect</h2>
     <p class="reveal" style="color:var(--text-muted);max-width:500px;margin:0 auto 0.5rem;line-height:1.7;font-size:0.97rem;transition-delay:0.1s">
       Always down to connect — whether it's about a project, an opportunity, or just good conversation.
