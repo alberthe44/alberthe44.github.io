@@ -1,8 +1,801 @@
 <!DOCTYPE html>
-<html>
-  <head><title>My Portfolio</title></head>
-  <body>
-    <h1>Hi, I'm Albert He</h1>
-    <p>Welcome to my portfolio.</p>
-  </body>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EE Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --surface: rgba(16, 16, 16, 0.9);
+    --surface-solid: #111111;
+    --accent: #e8e8e8;
+    --accent2: #999999;
+    --text: #f0f0f0;
+    --text-muted: #888888;
+    --border: rgba(255, 255, 255, 0.12);
+    --glass-bg: rgba(10, 10, 10, 0.6);
+    --glass-blur: 18px;
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --shadow: 0 0 40px rgba(0,0,0,0.5);
+  }
+  [data-theme="light"] {
+    --bg: #f5f5f5;
+    --surface: rgba(255,255,255,0.95);
+    --surface-solid: #ffffff;
+    --accent: #111111;
+    --accent2: #555555;
+    --text: #0a0a0a;
+    --text-muted: #666666;
+    --border: rgba(0, 0, 0, 0.12);
+    --glass-bg: rgba(255,255,255,0.6);
+    --glass-blur: 18px;
+    --glass-border: rgba(0, 0, 0, 0.14);
+    --shadow: 0 0 40px rgba(0,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  /* ── TOGGLES ── */
+  .toggles {
+    position: fixed; top: 1.5rem; right: 1.5rem;
+    display: flex; gap: 0.75rem; z-index: 1000;
+  }
+  .toggle-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 30px;
+    letter-spacing: 0.08em;
+    transition: all 0.3s;
+  }
+  .toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 1.5rem; left: 1.5rem;
+    z-index: 1000;
+    display: flex; gap: 1.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6rem 2rem;
+  }
+
+  .section-window {
+    width: 100%; max-width: 900px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3.5rem;
+    position: relative;
+    transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+    background: var(--surface-solid);
+    box-shadow: var(--shadow);
+  }
+  .section-window::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* glass mode */
+  body.glass .section-window {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border-color: var(--glass-border);
+  }
+
+  .window-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0.8;
+  }
+  .window-label::before { content: '// '; opacity: 0.5; }
+
+  /* ── HERO ── */
+  #hero { min-height: 100vh; }
+  .section-window { container-type: inline-size; }
+  .hero-name {
+    font-size: clamp(1rem, 6cqi, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--text) 40%, #aaaaaa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(0.45rem, 1.2vw, 1rem);
+    color: var(--accent);
+    margin-top: 1rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 1.2rem;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 2.5rem;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    padding: 0.75rem 1.75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hero-cta:hover { background: var(--accent); color: #080808; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+  .avatar {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: linear-gradient(135deg, #444 0%, #aaa 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 0 40px rgba(255,255,255,0.12);
+    flex-shrink: 0;
+  }
+  .about-text h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+  .about-text p { color: var(--text-muted); line-height: 1.8; font-size: 0.97rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+  .tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.75rem;
+    border-radius: 30px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    position: relative; padding-left: 4.5rem; padding-bottom: 2.5rem;
+    border-left: 1px solid var(--border); margin-left: 1.4rem;
+  }
+  .exp-item:last-child { padding-bottom: 0; }
+  .exp-logo-wrap {
+    position: absolute; left: -1.45rem; top: 0;
+    width: 2.9rem; height: 2.9rem; border-radius: 10px;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .exp-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+  .exp-logo-fallback {
+    font-size: 1rem; font-weight: 800; letter-spacing: -0.04em;
+    background: linear-gradient(135deg, #666, #e8e8e8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .exp-header { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.6rem; padding-top: 0.15rem; }
+  .exp-role { font-size: 1.05rem; font-weight: 700; }
+  .exp-company-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .exp-company { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--accent); }
+  .exp-type { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--text-muted); border: 1px solid var(--border); padding: 0.1rem 0.5rem; border-radius: 20px; }
+  .exp-date { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.55rem; font-family: 'Share Tech Mono', monospace; }
+  .exp-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+  .exp-skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+  .exp-skill { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; padding: 0.2rem 0.55rem; border-radius: 20px; border: 1px solid; }
+  .exp-edit-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .exp-edit-btn {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.72rem;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--accent); padding: 0.4rem 1rem; border-radius: 20px;
+    letter-spacing: 0.06em; transition: all 0.2s;
+  }
+  .exp-edit-btn:hover { background: rgba(255,255,255,0.08); border-color: var(--accent); }
+  .exp-modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(5,5,8,0.88); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+  }
+  .exp-modal-overlay.open { display: flex; }
+  .exp-modal {
+    background: var(--surface-solid); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem; width: min(680px, 95vw);
+    max-height: 88vh; overflow-y: auto;
+  }
+  .exp-modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem; }
+  .exp-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .exp-field { display: flex; flex-direction: column; gap: 0.3rem; }
+  .exp-field label { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .exp-field input, .exp-field textarea, .exp-field select {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    color: var(--text); font-family: 'Syne', sans-serif; font-size: 0.88rem;
+    padding: 0.55rem 0.85rem; border-radius: 8px; outline: none;
+    transition: border-color 0.2s; width: 100%;
+  }
+  .exp-field input:focus, .exp-field textarea:focus { border-color: var(--accent); }
+  .exp-field textarea { min-height: 80px; resize: vertical; }
+  .exp-modal-actions { display: flex; gap: 0.75rem; margin-top: 1.25rem; justify-content: flex-end; flex-wrap: wrap; }
+  .exp-modal-actions button {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.75rem;
+    padding: 0.55rem 1.25rem; border-radius: 8px;    border: 1px solid var(--border); background: transparent; color: var(--text);
+    transition: all 0.2s; letter-spacing: 0.06em;
+  }
+  .exp-modal-actions .btn-save { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+  .exp-modal-actions .btn-delete { color: #f87171; border-color: rgba(248,113,113,0.3); }
+  .exp-modal-actions .btn-delete:hover { background: rgba(248,113,113,0.1); }
+  .exp-job-list { margin-bottom: 1.25rem; }
+  .exp-job-list-item {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.85rem;
+    border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.5rem;
+    transition: border-color 0.2s;
+  }
+  .exp-job-list-item:hover { border-color: var(--accent); }
+  .exp-job-list-item img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: white; padding: 2px; }
+  .exp-job-list-item .jl-name { font-size: 0.88rem; font-weight: 600; flex: 1; }
+  .exp-job-list-item .jl-company { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, #666, #e8e8e8);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .project-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .project-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+  .stack-pill {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    color: var(--accent);
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
+  .skill-group h3 { font-size: 0.75rem; font-family: 'Share Tech Mono', monospace; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.8rem; text-transform: uppercase; }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 0.9rem; color: var(--text-muted);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-list li::before { content: '›'; color: var(--accent); }
+  .skill-list li.no-before::before { content: none; }
+
+  /* ── CONNECT ── */
+  .connect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .connect-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s;
+    text-align: center;
+  }
+  .connect-card:hover { border-color: var(--accent); background: rgba(255,255,255,0.04); color: var(--accent); }
+  .connect-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .connect-label { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+  }
+  .section-heading::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 50%;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin-top: 0.4rem;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.from-left { transform: translateX(-40px); }
+  .reveal.from-right { transform: translateX(40px); }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(.22,1,.36,1), transform 0.6s cubic-bezier(.22,1,.36,1);
+  }
+  .stagger.visible > *:nth-child(1) { transition-delay: 0.05s; }
+  .stagger.visible > *:nth-child(2) { transition-delay: 0.13s; }
+  .stagger.visible > *:nth-child(3) { transition-delay: 0.21s; }
+  .stagger.visible > *:nth-child(4) { transition-delay: 0.29s; }
+  .stagger.visible > *:nth-child(5) { transition-delay: 0.37s; }
+  .stagger.visible > *:nth-child(6) { transition-delay: 0.45s; }
+  .stagger.visible > * { opacity: 1; transform: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    position: relative; z-index: 1;
+  }
+
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; text-align: center; }
+    .avatar { margin: 0 auto; }
+    .section-window { padding: 2rem 1.25rem; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#connect">Connect</a>
+</nav>
+
+<!-- Toggles -->
+<div class="toggles">
+  <button class="toggle-btn" id="themeToggle">☀ Light</button>
+  <button class="toggle-btn" id="glassToggle">◈ Glass</button>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="section-window">
+    <div class="window-label">init.portfolio</div>
+    <div class="hero-name reveal">Monish Murali</div>
+    <div class="hero-title reveal" style="transition-delay:0.1s">Electrical Engineer · IC Design · RF/Electromagnetics</div>
+    <p class="hero-sub reveal" style="transition-delay:0.2s">
+      Passionate about hardware — from analog circuits and RF systems to digital IC design and power electronics.
+    </p>
+    <a class="hero-cta reveal" href="#projects" style="transition-delay:0.3s">View My Work →</a>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-window">
+    <div class="window-label">profile.load()</div>
+    <div class="about-grid">
+      <div style="display:flex;justify-content:center;">
+        <!-- PLACEHOLDER: put your profile photo at images/profile.jpg -->
+        <img src="images/profile.jpg" alt="Monish Murali" class="avatar reveal from-left" style="object-fit:cover;font-size:0;" />
+      </div>
+      <div class="about-text">
+        <h2 class="reveal">About Me</h2>
+        <p class="reveal" style="transition-delay:0.1s">
+          I'm an Electrical Engineering student at UIUC with a deep focus on hardware — signal processing, RF systems, digital IC design, and power electronics. I gravitate toward the low-level, high-impact work: the circuits and silicon that everything else is built on.
+        </p>
+        <p class="reveal" style="transition-delay:0.2s;margin-top:0.8rem;">
+          Passionate about pushing the boundaries of what hardware can do — from precision analog design to RF and mixed-signal systems. Always looking to collaborate on projects that matter.
+        </p>
+        <div class="tags stagger reveal" style="transition-delay:0.3s">
+          <span class="tag">B.S. Electrical Engineering · UIUC</span>
+          <span class="tag">Class of 2028</span>
+          <span class="tag">Open to Work</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<style>
+  .exp-item { padding-left: 4rem; padding-bottom: 2.5rem; border-left: 1px solid var(--border); margin-left: 1.4rem; position: relative; }
+  .exp-item:last-child { padding-bottom: 0; }
+  .exp-dot {
+    position: absolute; left: -1.35rem; top: 0.1rem;
+    width: 2.7rem; height: 2.7rem; border-radius: 10px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: #0a0a0a;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .exp-dot img { width: 100%; height: 100%; object-fit: contain; padding: 5px; border-radius: 8px; }
+  .exp-dot .exp-fallback-icon {
+    width: 100%; height: 100%; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: -0.03em;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  .exp-item:hover .exp-dot { border-color: var(--exp-color, var(--accent)); box-shadow: 0 0 16px var(--exp-glow, rgba(255,255,255,0.1)); }
+  .exp-role { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.18rem; padding-top: 0.1rem; }
+  .exp-co { font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; color: var(--exp-color, var(--accent)); margin-bottom: 0.15rem; }
+  .exp-meta { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.55rem; }
+  .exp-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.65rem; }
+  .exp-tag {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.63rem;
+    padding: 0.18rem 0.55rem; border-radius: 20px;
+    border: 1px solid var(--tag-color, var(--exp-color, var(--border)));
+    color: var(--tag-color, var(--exp-color, var(--text-muted)));
+    opacity: 0.75;
+  }
+  /* sub-roles under org */
+  .exp-subroles { margin-top: 0.8rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .exp-subrole { border-left: 2px solid var(--exp-color, var(--border)); padding-left: 0.85rem; opacity: 0.9; }
+  .exp-subrole .exp-role { font-size: 0.94rem; }
+  .exp-subrole .exp-meta { margin-bottom: 0.2rem; }
+  .exp-subrole .exp-desc { font-size: 0.84rem; }
+</style>
+<section id="experience">
+  <div class="section-window">
+    <div class="window-label">experience.log</div>
+    <h2 class="section-heading reveal">Experience</h2>
+    <div class="stagger">
+
+      <!-- SpaceX -->
+      <div class="exp-item" style="--exp-color:#e8e8e8;--exp-glow:rgba(232,232,232,0.15);--tag-color:#aad4f5;">
+        <div class="exp-dot" style="background:#000;">
+          <!-- PLACEHOLDER: put the SpaceX logo at images/spacex.png -->
+          <img src="images/spacex.png" alt="SpaceX" style="width:100%;height:100%;object-fit:contain;padding:4px;border-radius:6px;" />
+        </div>
+        <div class="exp-role">Incoming Electrical Engineering Intern</div>
+        <div class="exp-co">SpaceX · Internship</div>
+        <div class="exp-meta">May 2026 – Aug 2026 · 4 mos · Austin, TX · On-site</div>
+        <div class="exp-desc">
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.35rem;">
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Electrical Hardware Development <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Starlink · V5 Gateway</span></li>
+          </ul>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">Incoming</span>
+        </div>
+      </div>
+
+      <!-- Blue Origin -->
+      <div class="exp-item" style="--exp-color:#e8e8e8;--exp-glow:rgba(232,232,232,0.15);--tag-color:#aad4f5;">
+        <div class="exp-dot" style="background:#03213a;">
+          <!-- PLACEHOLDER: put the Blue Origin logo at images/blue-origin.png -->
+          <img src="images/blue-origin.png" alt="Blue Origin" style="width:100%;height:100%;object-fit:contain;padding:4px;border-radius:6px;" />
+        </div>
+        <div class="exp-role">Electrical Systems Engineering Intern</div>
+        <div class="exp-co">Blue Origin · Internship</div>
+        <div class="exp-meta">Jan 2026 – Apr 2026 · 4 mos · Cape Canaveral, FL · On-site</div>
+        <div class="exp-desc">
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.35rem;">
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Command & Data Handling (C&DH) Avionics <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;In-Space Systems · Blue Ring</span></li>
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Mixed-Signal Electronics <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Lunar Permanence · Transfer Stage</span></li>
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>RF Communication System Test (EGSE) <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Lunar Permanence · MK2 Lander</span></li>
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>System Test & Automation Controls (EGSE) <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;Lunar Permanence · MK2 Lander</span></li>
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Avionics & Power Systems <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;New Shepard · Propulsion Module</span></li>
+          </ul>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">Altium Designer</span>
+          <span class="exp-tag">Opto-Electronics PCB Design</span>
+          <span class="exp-tag">Mixed-Signal PCB Design</span>
+          <span class="exp-tag">Isolated DC/DC Converters</span>
+          <span class="exp-tag">DC/DC Converters</span>
+          <span class="exp-tag">PCB Design</span>
+          <span class="exp-tag">LTSpice</span>
+          <span class="exp-tag">Mathcad</span>
+          <span class="exp-tag">MATLAB</span>
+          <span class="exp-tag">Ethernet</span>
+          <span class="exp-tag">Fiber Optic Networks</span>
+          <span class="exp-tag">PLC Allen Bradley</span>
+          <span class="exp-tag">Rockwell Studio 5000</span>
+          <span class="exp-tag">PLC Programming</span>
+          <span class="exp-tag">OrCAD PSpice</span>
+          <span class="exp-tag">LTpowerCAD</span>
+          <span class="exp-tag">Simulink</span>
+          <span class="exp-tag">Allspice</span>
+          <span class="exp-tag">Git</span>
+          <span class="exp-tag">GitLab</span>
+          <span class="exp-tag">VS Code</span>
+          <span class="exp-tag">HV Electrical Design</span>
+          <span class="exp-tag">Lithium-ion Batteries</span>
+          <span class="exp-tag">Battery Modelling</span>
+          <span class="exp-tag">Electrical Power Systems</span>
+          <span class="exp-tag">Wire Harnessing</span>
+        </div>
+      </div>
+
+      <!-- John Deere -->
+      <div class="exp-item" style="--exp-color:#e8e8e8;--exp-glow:rgba(232,232,232,0.15);--tag-color:#aad4f5;">
+        <div class="exp-dot" style="background:#000;">
+          <!-- PLACEHOLDER: put the John Deere logo at images/john-deere.png -->
+          <img src="images/john-deere.png" alt="John Deere" style="width:100%;height:100%;object-fit:contain;padding:4px;border-radius:6px;" />
+        </div>
+        <div class="exp-role">Product Engineering Intern</div>
+        <div class="exp-co">John Deere · Internship</div>
+        <div class="exp-meta">May 2025 – Aug 2025 · 4 mos · Fargo, ND · On-site</div>
+        <div class="exp-desc">
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.35rem;">
+            <li style="display:flex;gap:0.5rem;align-items:baseline;"><span style="color:#c8a96e;font-size:0.7rem;flex-shrink:0;">›</span>Power Electronics <span style="color:#c8a96e;opacity:0.8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;">&nbsp;·&nbsp;High-Voltage Traction Inverter</span></li>
+          </ul>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">Siemens Xpedition PCB Designer</span>
+          <span class="exp-tag">MATLAB</span>
+          <span class="exp-tag">Double Pulse Testing (DPT)</span>
+          <span class="exp-tag">Mathcad</span>
+          <span class="exp-tag">Power Semiconductor Switching Devices</span>
+          <span class="exp-tag">High-Voltage Engineering</span>
+          <span class="exp-tag">Electromagnetic Interference (EMI)</span>
+          <span class="exp-tag">EMC Compliance</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-window">
+    <div class="window-label">projects.render()</div>
+    <h2 class="section-heading reveal">Projects</h2>
+    <div class="projects-grid stagger">
+      <div class="project-card">
+        <div class="project-icon">⚡</div>
+        <div class="project-name">FPGA Neural Accelerator</div>
+        <div class="project-desc">Implemented a pipelined matrix multiplier on Xilinx Artix-7 for real-time inference at 100 MHz with 8-bit fixed-point arithmetic.</div>
+        <div class="project-stack"><span class="stack-pill">VHDL</span><span class="stack-pill">Vivado</span><span class="stack-pill">Python</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">📡</div>
+        <div class="project-name">SDR Spectrum Analyzer</div>
+        <div class="project-desc">Built a software-defined radio spectrum analyzer using RTL-SDR and GNU Radio. Displays 20 MHz bandwidth with real-time FFT waterfall.</div>
+        <div class="project-stack"><span class="stack-pill">GNU Radio</span><span class="stack-pill">Python</span><span class="stack-pill">RTL-SDR</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🔋</div>
+        <div class="project-name">BMS for Li-Ion Pack</div>
+        <div class="project-desc">Designed a 4S battery management system with cell balancing, SOC estimation via Coulomb counting, and CAN bus telemetry.</div>
+        <div class="project-stack"><span class="stack-pill">STM32</span><span class="stack-pill">CAN</span><span class="stack-pill">KiCad</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🤖</div>
+        <div class="project-name">Autonomous Line Follower</div>
+        <div class="project-desc">Designed a PID-controlled robot with IR array sensing, achieving sub-5 ms control loop latency on a custom 2-layer PCB.</div>
+        <div class="project-stack"><span class="stack-pill">C</span><span class="stack-pill">ATmega</span><span class="stack-pill">Eagle</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🌡</div>
+        <div class="project-name">IoT Environmental Monitor</div>
+        <div class="project-desc">Multi-sensor node with MQTT over WiFi for temperature, humidity, PM2.5, and CO₂. OTA firmware updates via ESP-IDF.</div>
+        <div class="project-stack"><span class="stack-pill">ESP32</span><span class="stack-pill">MQTT</span><span class="stack-pill">FreeRTOS</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🔬</div>
+        <div class="project-name">Analog Front-End Design</div>
+        <div class="project-desc">Low-noise amplifier and anti-aliasing filter chain for a biomedical ECG acquisition system with 24-bit ADC integration.</div>
+        <div class="project-stack"><span class="stack-pill">LTSpice</span><span class="stack-pill">Op-Amp</span><span class="stack-pill">PCB</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-window">
+    <div class="window-label">skills.map()</div>
+    <h2 class="section-heading reveal">Skills</h2>
+    <div class="skills-grid stagger">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <ul class="skill-list">
+          <li>C</li>
+          <li>C++</li>
+          <li>Python</li>
+          <li>PLC Structured Text</li>
+          <li>Assembly (LC-3)</li>
+          <li>Git/GitLab</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Protocols</h3>
+        <ul class="skill-list">
+          <li>CAN</li>
+          <li>DCDI</li>
+          <li>J1939</li>
+          <li>UART</li>
+          <li>Ethernet</li>
+          <li>RS-422</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Hardware</h3>
+        <ul class="skill-list">
+          <li>ARM Cortex-M</li>
+          <li>RF Filter Design</li>
+          <li>DC-DC Converters</li>
+          <li>HV Inverters</li>
+          <li>ADCs</li>
+          <li>GNSS/INS</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Software</h3>
+        <ul class="skill-list">
+          <li>Altium</li>
+          <li>Xpedition</li>
+          <li>STM32Cube</li>
+          <li class="no-before" style="flex-direction:column;align-items:flex-start;display:flex;">
+            <span style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--accent);">›</span>MATLAB</span>
+            <div style="padding-left:1.1rem;margin-top:0.25rem;display:flex;flex-direction:column;gap:0.1rem;">
+              <span style="font-size:0.85rem;color:var(--text-muted);"><span style="color:var(--accent);margin-right:0.4rem;">–</span>Simulink</span>
+              <span style="font-size:0.85rem;color:var(--text-muted);"><span style="color:var(--accent);margin-right:0.4rem;">–</span>Battery Builder</span>
+            </div>
+          </li>
+          <li>Studio 5000</li>
+          <li>LTspice</li>
+          <li>TI PSPICE</li>
+          <li>PTC Mathcad</li>
+          <li>Allspice</li>
+          <li>Sourcetree</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Lab Tools</h3>
+        <ul class="skill-list">
+          <li>Oscilloscope</li>
+          <li>Spectrum Analyzer</li>
+          <li>Logic Analyzer</li>
+          <li>Multimeter</li>
+          <li>Soldering</li>
+          <li>Thermal Testing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONNECT ── -->
+<section id="connect">
+  <div class="section-window" style="text-align:center;">
+    <div class="window-label">connect.init()</div>
+    <h2 class="section-heading reveal" style="display:block;text-align:center;">Let's Connect</h2>
+    <p class="reveal" style="color:var(--text-muted);max-width:500px;margin:0 auto 0.5rem;line-height:1.7;font-size:0.97rem;transition-delay:0.1s">
+      Always down to connect — whether it's about a project, an opportunity, or just good conversation.
+    </p>
+    <div class="connect-grid stagger reveal" style="transition-delay:0.2s">
+      <a class="connect-card" href="mailto:monishm2@illinois.edu">
+        <div class="connect-icon">@</div>
+        <div class="connect-label">School Email</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.68rem;color:var(--accent);margin-top:0.4rem;opacity:0.8;">monishm2@illinois.edu</div>
+      </a>
+      <a class="connect-card" href="mailto:mmonish276@gmail.com">
+        <div class="connect-icon">@</div>
+        <div class="connect-label">Personal Email</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.68rem;color:var(--accent);margin-top:0.4rem;opacity:0.8;">mmonish276@gmail.com</div>
+      </a>
+      <div class="connect-card" style="cursor:default;">
+        <div class="connect-icon">✆</div>
+        <div class="connect-label">Phone</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:0.68rem;color:var(--accent);margin-top:0.4rem;opacity:0.8;">331-302-7991</div>
+      </div>
+      <a class="connect-card" href="https://www.linkedin.com/in/monish-murali/" target="_blank">
+        <div class="connect-icon">in</div>
+        <div class="connect-label">LinkedIn</div>
+      </a>
+      <a class="connect-card" href="https://github.com/mmonish276" target="_blank">
+        <!-- PLACEHOLDER: put a GitHub icon at images/github.png -->
+        <div class="connect-icon"><img src="images/github.png" alt="GitHub" style="width:24px;height:24px;display:inline-block;" /></div>
+        <div class="connect-label">GitHub</div>
+      </a>
+      <!-- PLACEHOLDER: put your resume PDF at resume.pdf (next to index.html) -->
+      <a class="connect-card" href="resume.pdf" download="Monish Murali - Resume.pdf">
+        <div class="connect-icon">↓</div>
+        <div class="connect-label">Resume</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--accent)">// </span>Built with electrons & caffeine · &copy; 2025
+</footer>
+
+<script>
+/* ─── THEME & GLASS TOGGLES ─── */
+const themeBtn = document.getElementById('themeToggle');
+const glassBtn = document.getElementById('glassToggle');
+let isDark = true, isGlass = false;
+
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? '☀ Light' : '☾ Dark';
+});
+glassBtn.addEventListener('click', () => {
+  isGlass = !isGlass;
+  document.body.classList.toggle('glass', isGlass);
+  glassBtn.textContent = isGlass ? '◈ Solid' : '◈ Glass';
+});
+
+/* ─── SCROLL REVEAL ─── */
+const revealEls = document.querySelectorAll('.reveal, .stagger');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+/* trigger hero immediately */
+document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+</script>
+
+
+</body>
 </html>
