@@ -264,6 +264,10 @@
   /* ── PROJECTS ── */
   .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
   .project-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 1.5rem;
@@ -279,10 +283,21 @@
   }
   .project-card:hover::before { transform: scaleX(1); }
   .project-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .project-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
   .project-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
   .project-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
   .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+  .project-more {
+    margin-top: 1.1rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    opacity: 0.75;
+    transition: opacity 0.25s, letter-spacing 0.25s;
+  }
+  .project-card:hover .project-more { opacity: 1; letter-spacing: 0.12em; }
   .stack-pill {
     font-family: 'Share Tech Mono', monospace;
     font-size: 0.65rem;
@@ -292,6 +307,73 @@
     border-radius: 20px;
     color: var(--accent);
   }
+
+  /* ── PROJECT DETAIL PAGES (open when a project card is clicked) ── */
+  .project-overlay {
+    position: fixed; inset: 0;
+    z-index: 900;                 /* below the nav + theme toggle (1000), so they stay usable */
+    background: var(--bg);
+    overflow-y: auto;
+    opacity: 0; visibility: hidden;
+    transform: translateY(24px);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+  }
+  .project-overlay.open { opacity: 1; visibility: visible; transform: none; }
+  .project-page { max-width: 900px; margin: 0 auto; padding: 6rem 2rem 5rem; }
+  .project-close {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em;
+    color: var(--accent); text-decoration: none;
+    border: 1px solid var(--border); border-radius: 30px;
+    padding: 0.5rem 1.1rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .project-close:hover { border-color: var(--accent); background: rgba(128,128,128,0.08); }
+  .project-kicker {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em;
+    color: var(--accent); text-transform: uppercase; opacity: 0.8; margin-top: 2.5rem;
+  }
+  .project-kicker::before { content: '// '; opacity: 0.5; }
+  .project-title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-top: 0.8rem; }
+  .project-tagline { color: var(--text-muted); font-size: 1.1rem; line-height: 1.7; margin-top: 1rem; max-width: 640px; }
+  .project-meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.25rem;
+    margin: 2rem 0; padding: 1.25rem 0;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .project-meta dt { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .project-meta dd { margin-top: 0.35rem; font-size: 0.92rem; }
+
+  /* images: put an <img> inside a .media block (replace the dashed .ph box) */
+  .media { margin: 2rem 0; }
+  .media img, .media video { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--border); }
+  .media figcaption { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.6rem; }
+  .ph {
+    aspect-ratio: 16 / 9;
+    border: 1px dashed var(--border); border-radius: 10px;
+    background: rgba(128,128,128,0.05);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem;
+    text-align: center; padding: 1rem;
+    font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--text-muted);
+  }
+  .ph strong { color: var(--accent); font-weight: 400; letter-spacing: 0.08em; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .gallery .media { margin: 0; }
+  .gallery .ph { aspect-ratio: 4 / 3; }
+
+  .project-section { margin-top: 2.75rem; }
+  .project-section h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.9rem; }
+  .project-section h2::after { content: ''; display: block; height: 2px; width: 40px; background: linear-gradient(90deg, var(--accent), transparent); margin-top: 0.4rem; }
+  .project-section p { color: var(--text-muted); line-height: 1.8; font-size: 0.97rem; margin-bottom: 0.8rem; }
+  .project-section ul { margin-left: 1.2rem; color: var(--text-muted); line-height: 1.8; font-size: 0.97rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .project-links a {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; letter-spacing: 0.06em;
+    color: var(--accent); text-decoration: none;
+    border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 1rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .project-links a:hover { border-color: var(--accent); background: rgba(128,128,128,0.08); }
 
   /* ── SKILLS ── */
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
@@ -376,6 +458,7 @@
     .avatar { margin: 0 auto; }
     .section-window { padding: 2rem 1.25rem; }
     nav { display: none; }
+    .project-page { padding: 5rem 1.25rem 4rem; }
   }
 </style>
 </head>
@@ -554,22 +637,26 @@
 </section>
 
 <!-- ── PROJECTS ── -->
+<!-- Each card is a link to "#project-<name>". Clicking it opens the matching
+     detail page (see PROJECT DETAIL PAGES near the bottom of this file). -->
 <section id="projects">
   <div class="section-window">
     <h2 class="section-heading reveal">Projects</h2>
     <div class="projects-grid stagger">
-      <div class="project-card">
+      <a class="project-card" href="#project-data-acquisition">
         <div class="project-icon">🌡</div>
         <div class="project-name">Data Acquisition PCBs</div>
-        <div class="project-desc">Multi-sensor node with MQTT over WiFi for temperature, humidity, PM2.5, and CO₂. OTA firmware updates via ESP-IDF.</div>
+        <div class="project-desc">Formula SAE custom Data Acquisition PCBs for 35+ analog and digital sensors (TOF, IMU), power and OCP. CLICK FOR MORE DETAILS</div>
         <div class="project-stack"><span class="stack-pill">ESP32</span><span class="stack-pill">MQTT</span><span class="stack-pill">FreeRTOS</span></div>
-      </div>
-      <div class="project-card">
+        <div class="project-more">View details →</div>
+      </a>
+      <a class="project-card" href="#project-steering-wheel">
         <div class="project-icon">🔬</div>
         <div class="project-name">Steering Wheel PCB</div>
-        <div class="project-desc">Interfaces with rotary and load cell encoders to feed data for real-time torque vectoring and regenerative braking algorithms</div>
-        <div class="project-stack"><span class="stack-pill">LTSpice</span><span class="stack-pill">Op-Amp</span><span class="stack-pill">PCB</span></div>
-      </div>
+        <div class="project-desc">Interfaces with rotary and load cell encoders to feed data for real-time torque vectoring and regenerative braking algorithms. CLICK FOR MORE DETAILS</div>
+        <div class="project-stack"><span class="stack-pill">LTSpice</span><span class="stack-pill">Load-Cell PCB Integration</span><span class="stack-pill">PCB</span></div>
+        <div class="project-more">View details →</div>
+      </a>
     </div>
   </div>
 </section>
@@ -653,12 +740,12 @@
       Always open to connecting — whether it's about a project, an opportunity, or just good conversation.
     </p>
     <div class="connect-grid stagger reveal" style="transition-delay:0.2s">
-      <a class="connect-card" href="mailto:monishm2@illinois.edu">
+      <a class="connect-card" href="mailto:ayhe2@illinois.edu">
         <div class="connect-icon">@</div>
         <div class="connect-label">School Email</div>
         <div style="font-family:'Share Tech Mono',monospace;font-size:0.68rem;color:var(--accent);margin-top:0.4rem;opacity:0.8;">ayhe2@illinois.edu</div>
       </a>
-      <a class="connect-card" href="mailto:mmonish276@gmail.com">
+      <a class="connect-card" href="mailto:alberthe4017@gmail.com">
         <div class="connect-icon">@</div>
         <div class="connect-label">Personal Email</div>
         <div style="font-family:'Share Tech Mono',monospace;font-size:0.68rem;color:var(--accent);margin-top:0.4rem;opacity:0.8;">alberthe4017@gmail.com</div>
@@ -680,6 +767,186 @@
   </div>
 </section>
 
+<div class="project-overlay" id="project-overlay" aria-hidden="true">
+
+  <!-- ───────── PROJECT 1: DATA ACQUISITION PCBs ───────── -->
+  <article class="project-page" data-project="data-acquisition" hidden>
+    <a class="project-close" href="#projects">← Back to projects</a>
+
+    <div class="project-kicker">Project</div>
+    <h1 class="project-title">Data Acquisition PCBs</h1>
+    <p class="project-tagline">
+      Lead architecture, design, and validation of UIUC's Formula SAE team's first 8-layer data acquisition PCBs
+      1 DAQA PCB in each corner of the vehicle (4 in total)
+      Collects and filters data from 35+ analog and digital sensors (over I2C, CAN, SPI), and transmits to a logger over CAN, enabling seamless post test session data review
+    </p>
+
+    <dl class="project-meta">
+      <div><dt>Role</dt><dd>Technical Lead</dd></div>
+      <div><dt>Timeline</dt><dd>[August 2025 - May 2026]</dd></div>
+      <div><dt>Team</dt><dd>[Solo / team of N]</dd></div>
+      <div><dt>Tools</dt><dd>[Altium Designer, STM32, LTSPICE, Oscilloscope, Logic Analyzer, Signal Generator]</dd></div>
+    </dl>
+
+    <!-- Main hero image -->
+    <figure class="media">
+      <div class="ph">
+        <strong>HERO IMAGE PLACEHOLDER</strong>
+        <span>Replace this box with an &lt;img&gt; tag, e.g. images/projects/data-acquisition/hero.jpg</span>
+      </div>
+      <figcaption>[Final Design, Rev B]</figcaption>
+    </figure>
+
+    <section class="project-section">
+      <h2>Overview</h2>
+      <p>[PLACEHOLDER: What is this board, and what problem does it solve? Who uses it?]</p>
+      <p>[PLACEHOLDER: Add more paragraphs as needed.]</p>
+    </section>
+
+    <section class="project-section">
+      <h2>What I Did</h2>
+      <p>[PLACEHOLDER: Describe your part: schematic design, layout, firmware, bring-up, testing…]</p>
+      <ul>
+        <li>[Key point or design decision #1]</li>
+        <li>[Key point or design decision #2]</li>
+        <li>[Key point or design decision #3]</li>
+      </ul>
+    </section>
+
+    <!-- Image gallery: add or remove <figure> blocks as you like -->
+    <div class="gallery">
+      <figure class="media">
+        <div class="ph"><strong>IMAGE 1</strong><span>Schematic screenshot</span></div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+      <figure class="media">
+        <div class="ph"><strong>IMAGE 2</strong><span>PCB layout / 3D view</span></div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+      <figure class="media">
+        <div class="ph"><strong>IMAGE 3</strong><span>Assembled board / test setup</span></div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+      <figure class="media">
+        <div class="ph"><strong>IMAGE 4</strong><span>Scope capture / data plot</span></div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+    </div>
+
+    <section class="project-section">
+      <h2>Design Details</h2>
+      <p>[PLACEHOLDER: Technical depth: component choices, power architecture, sensor interfaces, layout considerations, firmware approach.]</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Results</h2>
+      <p>[PLACEHOLDER: What happened? Numbers help: accuracy, sample rate, noise, power draw, what worked.]</p>
+    </section>
+
+    <section class="project-section">
+      <h2>What I Learned</h2>
+      <p>[PLACEHOLDER: What would you do differently? What did you take away?]</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Links</h2>
+      <div class="project-links">
+        <a href="#" target="_blank">Schematic (PDF)</a>
+        <a href="#" target="_blank">GitHub</a>
+        <a href="#" target="_blank">Demo video</a>
+      </div>
+    </section>
+  </article>
+
+  <!-- ───────── PROJECT 2: STEERING WHEEL PCB ───────── -->
+  <article class="project-page" data-project="steering-wheel" hidden>
+    <a class="project-close" href="#projects">← Back to projects</a>
+
+    <div class="project-kicker">Project</div>
+    <h1 class="project-title">Steering Wheel PCB</h1>
+    <p class="project-tagline">
+      [PLACEHOLDER: one or two sentences summing up the project: what it is and why it matters.]
+    </p>
+
+    <dl class="project-meta">
+      <div><dt>Role</dt><dd>[Your role]</dd></div>
+      <div><dt>Timeline</dt><dd>[Month Year – Month Year]</dd></div>
+      <div><dt>Team</dt><dd>[Solo / team of N]</dd></div>
+      <div><dt>Tools</dt><dd>[Altium Designer, LTspice, …]</dd></div>
+    </dl>
+
+    <!-- Main hero image -->
+    <figure class="media">
+      <div class="ph">
+        <strong>HERO IMAGE PLACEHOLDER</strong>
+        <span>Replace this box with an &lt;img&gt; tag, e.g. images/projects/steering-wheel/hero.jpg</span>
+      </div>
+      <figcaption>[Caption: e.g. "Steering wheel PCB mounted in the car"]</figcaption>
+    </figure>
+
+    <section class="project-section">
+      <h2>Overview</h2>
+      <p>[PLACEHOLDER: What does this board do? How does it fit into the car's control system?]</p>
+      <p>[PLACEHOLDER: Add more paragraphs as needed.]</p>
+    </section>
+
+    <section class="project-section">
+      <h2>What I Did</h2>
+      <p>[PLACEHOLDER: Describe your part: schematic, layout, signal conditioning, testing…]</p>
+      <ul>
+        <li>[Key point or design decision #1]</li>
+        <li>[Key point or design decision #2]</li>
+        <li>[Key point or design decision #3]</li>
+      </ul>
+    </section>
+
+    <!-- Image gallery: add or remove <figure> blocks as you like -->
+    <div class="gallery">
+      <figure class="media">
+        <div class="ph"><strong>IMAGE 1</strong><span>Schematic screenshot</span></div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+      <figure class="media">
+        <div class="ph"><strong>IMAGE 2</strong><span>PCB layout / 3D view</span></div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+      <figure class="media">
+        <div class="ph"><strong>IMAGE 3</strong><span>Assembled board / on the vehicle</span></div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+      <figure class="media">
+        <div class="ph"><strong>IMAGE 4</strong><span>Test data / plots</span></div>
+        <figcaption>[Caption]</figcaption>
+      </figure>
+    </div>
+
+    <section class="project-section">
+      <h2>Design Details</h2>
+      <p>[PLACEHOLDER: Technical depth: encoder interfaces, load cell signal conditioning, ADC choice, CAN messaging, how the data feeds torque vectoring and regenerative braking.]</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Results</h2>
+      <p>[PLACEHOLDER: What happened? Numbers help: resolution, latency, noise, how it performed on the car.]</p>
+    </section>
+
+    <section class="project-section">
+      <h2>What I Learned</h2>
+      <p>[PLACEHOLDER: What would you do differently? What did you take away?]</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Links</h2>
+      <div class="project-links">
+        <a href="#" target="_blank">Schematic (PDF)</a>
+        <a href="#" target="_blank">GitHub</a>
+        <a href="#" target="_blank">Demo video</a>
+      </div>
+    </section>
+  </article>
+
+</div>
+
 <script>
 /* ─── THEME & GLASS TOGGLES ─── */
 const themeBtn = document.getElementById('themeToggle');
@@ -700,6 +967,45 @@ revealEls.forEach(el => observer.observe(el));
 
 /* trigger hero immediately */
 document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+
+/* ─── PROJECT DETAIL PAGES ───
+   The URL hash decides what is showing:
+     #project-data-acquisition  -> opens the page with data-project="data-acquisition"
+     anything else              -> closes the detail view
+   This also makes the browser Back button and shareable links work. */
+const projectOverlay = document.getElementById('project-overlay');
+const projectPages = projectOverlay.querySelectorAll('.project-page');
+
+function syncProjectFromHash() {
+  const match = location.hash.match(/^#project-(.+)$/);
+  let active = null;
+
+  projectPages.forEach(page => {
+    const isMatch = !!match && page.dataset.project === match[1];
+    page.hidden = !isMatch;
+    if (isMatch) active = page;
+  });
+
+  if (active) {
+    projectOverlay.classList.add('open');
+    projectOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';   // stop the page behind from scrolling
+    projectOverlay.scrollTop = 0;
+  } else {
+    projectOverlay.classList.remove('open');
+    projectOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+}
+window.addEventListener('hashchange', syncProjectFromHash);
+syncProjectFromHash();   // handles opening the page straight from a shared link
+
+/* Esc closes the project page */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && projectOverlay.classList.contains('open')) {
+    location.hash = '#projects';
+  }
+});
 </script>
 
 
