@@ -805,8 +805,18 @@
 
     <section class="project-section">
       <h2>Overview</h2>
-      <p>[PLACEHOLDER: What is this board, and what problem does it solve? Who uses it?]</p>
-      <p>[PLACEHOLDER: Add more paragraphs as needed.]</p>
+      <ul>
+        <li>8-layer PCB, Stackup: Signal (mixed), GND, Signal (mixed), GND, PWR, Signal (digital), GND, Signal(mixed)</li>
+        <li>2 CAN channels for car-critical messages and logging data</li>
+        <li>STM32H733 100-pin MCU</li>
+        <li>ADS131E08 External ADC reading 1 differential channel and 6 single-ended, communicates with MCU over SPI</li>
+        <li>Op Amp Buffering circuit + RC filters for analog signal front-end</li>
+        <li>Power Tree (24V input to PCB)</li>
+      </ul>
+      <figure class="media">
+        <img src="powertree.png" alt="Power Tree diagram">
+        <figcaption>Power Tree Architecture</figcaption>
+      </figure>
     </section>
 
     <section class="project-section">
