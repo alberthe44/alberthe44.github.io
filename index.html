@@ -820,13 +820,7 @@
     </section>
 
     <section class="project-section">
-      <h2>What I Did</h2>
-      <p>[PLACEHOLDER: Describe your part: schematic design, layout, firmware, bring-up, testing…]</p>
-      <ul>
-        <li>[Key point or design decision #1]</li>
-        <li>[Key point or design decision #2]</li>
-        <li>[Key point or design decision #3]</li>
-      </ul>
+      <h2>Schematics</h2>
     </section>
 
     <!-- Image gallery: add or remove <figure> blocks as you like -->
@@ -851,7 +845,14 @@
 
     <section class="project-section">
       <h2>Design Details</h2>
-      <p>[PLACEHOLDER: Technical depth: component choices, power architecture, sensor interfaces, layout considerations, firmware approach.]</p>
+      <ul>
+       <li>Utilized an external ADC to meet a more strict analog 10mV on a 0-5V range requirement</li>
+       <ul>
+        <li>Estimated 0.4685% error based on component datasheets and LTSpice simulations (looking at temperature coefficients of Vref IC, input bias current of op amps, etc)</li>
+       </ul>
+       <li>Provide protection to offboarded sensors through PTC fuses, TVS diodes, and Op Amp buffering</li>
+       <li>Validated signal integrity of offboarded I2C and SPI communication protocols for IMU and Time of Flight</li>
+      </ul>
     </section>
 
     <section class="project-section">
@@ -859,19 +860,7 @@
       <p>[PLACEHOLDER: What happened? Numbers help: accuracy, sample rate, noise, power draw, what worked.]</p>
     </section>
 
-    <section class="project-section">
-      <h2>What I Learned</h2>
-      <p>[PLACEHOLDER: What would you do differently? What did you take away?]</p>
-    </section>
-
-    <section class="project-section">
-      <h2>Links</h2>
-      <div class="project-links">
-        <a href="#" target="_blank">Schematic (PDF)</a>
-        <a href="#" target="_blank">GitHub</a>
-        <a href="#" target="_blank">Demo video</a>
-      </div>
-    </section>
+    
   </article>
 
   <!-- ───────── PROJECT 2: STEERING WHEEL PCB ───────── -->
