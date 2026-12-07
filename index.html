@@ -309,7 +309,7 @@
   }
  .project-img {
     width: 100%;
-    height: 600px;
+    height: 300px;
     object-fit: contain;
     display: block;
   }
@@ -795,13 +795,15 @@
     </dl>
 
     <!-- Main hero image -->
-    <figure class="media">
-      <div style="display: flex; gap: 1rem; width: 100%;">
-        <img src="snsrbrd3d.png" alt="Data Acquisition PCB Top View" style="width: 50%; object-fit: contain; display: block;">
-        <img src="snsrbrd3dbot.png" alt="Data Acquisition PCB Bottom View" style="width: 50%; object-fit: contain; display: block;">
-     </div>
-      <figcaption>Final Design, Rev B</figcaption>
+    <figure class="media" style="width: min(1250px, 90vw); margin-left: 50%; transform: translateX(-50%);">
+      <img src="snsrbrd3d.png" alt="Data Acquisition PCB Top View" style="width: 100%; height: auto; display: block;">
+      <figcaption>Final Design, Rev B — Top</figcaption>
     </figure>
+
+   <figure class="media" style="width: min(1250px, 90vw); margin-left: 50%; transform: translateX(-50%); margin-top: 2rem;">
+      <img src="snsrbrd3dbot.png" alt="Data Acquisition PCB Bottom View" style="width: 100%; height: auto; display: block;">
+      <figcaption>Final Design, Rev B — Bottom</figcaption>
+   </figure>
 
     <section class="project-section">
       <h2>Overview</h2>
