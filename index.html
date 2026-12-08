@@ -807,10 +807,11 @@
 
     <!-- Jump buttons: each one scrolls to the section with the matching id below -->
     <div class="project-jump" role="navigation" aria-label="Jump to section">
-      <button type="button" class="project-jump-btn" data-jump="da-schematics">Schematics</button>
+     <button type="button" class="project-jump-btn" data-jump="da-design-details">Design Details</button>
+      <button type="button" class="project-jump-btn" data-jump="da-results">Results</button> 
+     <button type="button" class="project-jump-btn" data-jump="da-schematics">Schematics</button>
       <button type="button" class="project-jump-btn" data-jump="da-layout">Layout</button>
-      <button type="button" class="project-jump-btn" data-jump="da-design-details">Design Details</button>
-      <button type="button" class="project-jump-btn" data-jump="da-results">Results</button>
+      
     </div>
 
     <!-- Main hero image -->
@@ -839,7 +840,22 @@
         <figcaption>Power Tree Architecture</figcaption>
       </figure>
     </section>
+<section class="project-section" id="da-design-details">
+      <h2>Design Details</h2>
+      <ul>
+       <li>Utilized an external ADC to meet a more strict analog 10mV on a 0-5V range requirement</li>
+       <ul>
+        <li>Estimated 0.4685% error based on component datasheets and LTSpice simulations (looking at temperature coefficients of Vref IC, input bias current of op amps, etc)</li>
+       </ul>
+       <li>Provide protection to offboarded sensors through PTC fuses, TVS diodes, and Op Amp buffering</li>
+       <li>Validated signal integrity of offboarded I2C and SPI communication protocols for IMU and Time of Flight</li>
+      </ul>
+    </section>
 
+    <section class="project-section" id="da-results">
+      <h2>Results</h2>
+      <p>Successful integration and data collection after integration with PCB enclosure and Formula SAE vehicle. Achieved 10mV precision on a 0-5V range for analog sensors. </p>
+    </section>
     <section class="project-section" id="da-schematics">
       <h2>Schematics</h2>
     </section>
@@ -960,27 +976,11 @@
 </figure>
     </div>
 
-    <section class="project-section" id="da-design-details">
-      <h2>Design Details</h2>
-      <ul>
-       <li>Utilized an external ADC to meet a more strict analog 10mV on a 0-5V range requirement</li>
-       <ul>
-        <li>Estimated 0.4685% error based on component datasheets and LTSpice simulations (looking at temperature coefficients of Vref IC, input bias current of op amps, etc)</li>
-       </ul>
-       <li>Provide protection to offboarded sensors through PTC fuses, TVS diodes, and Op Amp buffering</li>
-       <li>Validated signal integrity of offboarded I2C and SPI communication protocols for IMU and Time of Flight</li>
-      </ul>
-    </section>
-
-    <section class="project-section" id="da-results">
-      <h2>Results</h2>
-      <p>Successful integration and data collection after integration with PCB enclosure and Formula SAE vehicle. Achieved 10mV precision on a 0-5V range for analog sensors. </p>
-    </section>
+    
 
     
   </article>
 
-  <!-- ───────── PROJECT 2: STEERING WHEEL PCB ───────── -->
   <!-- ───────── PROJECT 2: STEERING WHEEL PCB ───────── -->
 <article class="project-page" data-project="steering-wheel" hidden>
   <a class="project-close" href="#projects">← Back to projects</a>
@@ -990,7 +990,7 @@
 
   <dl class="project-meta">
     <div><dt>Role</dt><dd>Electrical Hardware Lead</dd></div>
-    <div><dt>Timeline</dt><dd>August 2024 - Present</dd></div>
+    <div><dt>Timeline</dt><dd>August 2024 - July 2025</dd></div>
     <div><dt>Team</dt><dd>Formula SAE Electrical</dd></div>
     <div><dt>Tools</dt><dd>Altium Designer, LTspice, Oscilloscope</dd></div>
   </dl>
@@ -1004,7 +1004,9 @@
   <!-- Main hero 3D / top view -->
   <figure class="media">
     <img src="steeringtop.png" alt="Steering Wheel PCB Top View">
-    <figcaption>Steering Wheel PCB — Top View</figcaption>
+    <figcaption>Steering Wheel PCB — Top View - REV.B</figcaption>
+    <img src="steeringbot.png" alt="Steering Wheel PCB Bottom View">
+    <figcaption>Steering Wheel PCB — Bottom View - REV.B</figcaption>
   </figure>
 
   <section class="project-section">
