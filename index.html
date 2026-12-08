@@ -350,6 +350,19 @@
   .project-meta dt { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
   .project-meta dd { margin-top: 0.35rem; font-size: 0.92rem; }
 
+  /* jump buttons under the Role/Timeline/Team/Tools row */
+  .project-jump { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 0.5rem; }
+  .project-jump-btn {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; letter-spacing: 0.06em;
+    color: var(--accent); background: transparent;
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 0.55rem 1.1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .project-jump-btn:hover { border-color: var(--accent); background: rgba(128,128,128,0.08); }
+  .project-jump-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   /* images: put an <img> inside a .media block (replace the dashed .ph box) */
   .media { margin: 2rem 0; }
   .media img, .media video { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--border); }
@@ -367,7 +380,7 @@
   .gallery .media { margin: 0; }
   .gallery .ph { aspect-ratio: 4 / 3; }
 
-  .project-section { min-height: auto; display: block; padding: 0; margin-top: 2.75rem; }  .project-section h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.9rem; }
+  .project-section { min-height: auto; display: block; padding: 0; margin-top: 2.75rem; scroll-margin-top: 5rem; }  .project-section h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.9rem; }
   .project-section h2::after { content: ''; display: block; height: 2px; width: 40px; background: linear-gradient(90deg, var(--accent), transparent); margin-top: 0.4rem; }
   .project-section p { color: var(--text-muted); line-height: 1.8; font-size: 0.97rem; margin-bottom: 0.8rem; }
   .project-section ul { margin-left: 1.2rem; color: var(--text-muted); line-height: 1.8; font-size: 0.97rem; }
@@ -792,6 +805,14 @@
       <div><dt>Tools</dt><dd>Altium Designer, STM32, LTSPICE, Oscilloscope, Logic Analyzer, Signal Generator</dd></div>
     </dl>
 
+    <!-- Jump buttons: each one scrolls to the section with the matching id below -->
+    <div class="project-jump" role="navigation" aria-label="Jump to section">
+      <button type="button" class="project-jump-btn" data-jump="da-schematics">Schematics</button>
+      <button type="button" class="project-jump-btn" data-jump="da-layout">Layout</button>
+      <button type="button" class="project-jump-btn" data-jump="da-design-details">Design Details</button>
+      <button type="button" class="project-jump-btn" data-jump="da-results">Results</button>
+    </div>
+
     <!-- Main hero image -->
     <figure class="media" style="width: min(1250px, 90vw); margin-left: 50%; transform: translateX(-50%);">
       <img src="snsrbrd3d.png" alt="Data Acquisition PCB Top View" style="width: 100%; height: auto; display: block;">
@@ -819,7 +840,7 @@
       </figure>
     </section>
 
-    <section class="project-section">
+    <section class="project-section" id="da-schematics">
       <h2>Schematics</h2>
     </section>
 
@@ -881,7 +902,7 @@
   <img src="sensor19.png" alt="Sensor 19">
 </figure>
 
-<section class="project-section">
+<section class="project-section" id="da-layout">
       <h2>Layout</h2>
       
     </section>
@@ -911,7 +932,7 @@
 </figure>
     </div>
 
-    <section class="project-section">
+    <section class="project-section" id="da-design-details">
       <h2>Design Details</h2>
       <ul>
        <li>Utilized an external ADC to meet a more strict analog 10mV on a 0-5V range requirement</li>
@@ -923,7 +944,7 @@
       </ul>
     </section>
 
-    <section class="project-section">
+    <section class="project-section" id="da-results">
       <h2>Results</h2>
       <p>Successful integration and data collection after integration with PCB enclosure and Formula SAE vehicle. Achieved 10mV precision on a 0-5V range for analog sensors. </p>
     </section>
@@ -1077,6 +1098,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && projectOverlay.classList.contains('open')) {
     location.hash = '#projects';
   }
+});
+
+/* Jump buttons inside a project page: scroll to the section whose id matches
+   the button's data-jump value. (Done in JS instead of href="#..." because
+   changing the URL hash would close the project page.) */
+projectOverlay.addEventListener('click', e => {
+  const btn = e.target.closest('[data-jump]');
+  if (!btn) return;
+  const target = document.getElementById(btn.dataset.jump);
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 </script>
 
