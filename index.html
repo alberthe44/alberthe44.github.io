@@ -982,63 +982,55 @@
   </article>
 
   <!-- ───────── PROJECT 2: STEERING WHEEL PCB ───────── -->
-<article class="project-page" data-project="steering-wheel" hidden>
-  <a class="project-close" href="#projects">← Back to projects</a>
+  <!-- ───────── PROJECT 2: STEERING WHEEL PCB ───────── -->
+  <article class="project-page" data-project="steering-wheel" hidden>
+    <a class="project-close" href="#projects">← Back to projects</a>
 
-  <h1 class="project-title">Formula SAE Steering Wheel PCB</h1>
-  <p class="project-tagline">Custom 4-layer driver interface and telemetry board integrating load cells, quadrature encoders, and I2C I/O expanders for real-time torque vectoring and regenerative braking control.</p>
+    <h1 class="project-title">Steering Wheel PCB</h1>
+    <p class="project-tagline">
+      <li>Custom 4-layer driver interface and telemetry board serving as the primary driver-to-vehicle control interface on our Formula SAE race car</li>
+      <li>Integrates load cells, 6 quadrature encoders, and I2C I/O expanders on a compact board mounted to the steering column quick-release</li>
+      <li>Captures driver inputs for real-time torque vectoring and regenerative braking control algorithms</li>
+    </p>
 
-  <dl class="project-meta">
-    <div><dt>Role</dt><dd>Electrical Hardware Lead</dd></div>
-    <div><dt>Timeline</dt><dd>August 2024 - July 2025</dd></div>
-    <div><dt>Team</dt><dd>Formula SAE Electrical</dd></div>
-    <div><dt>Tools</dt><dd>Altium Designer, LTspice, Oscilloscope</dd></div>
-  </dl>
+    <dl class="project-meta">
+      <div><dt>Role</dt><dd>Electrical Hardware Lead</dd></div>
+      <div><dt>Timeline</dt><dd>August 2024 - July 2025</dd></div>
+      <div><dt>Team</dt><dd>Formula SAE Electrical</dd></div>
+      <div><dt>Tools</dt><dd>Altium Designer, LTspice, Oscilloscope</dd></div>
+    </dl>
 
-  <!-- Quick jump buttons (matching Data Acquisition) -->
-  <div style="display: flex; gap: 0.75rem; margin: 1.25rem 0;">
-    <button type="button" class="toggle-btn" onclick="document.getElementById('sw-schematics').scrollIntoView({ behavior: 'smooth' })">Schematics</button>
-    <button type="button" class="toggle-btn" onclick="document.getElementById('sw-layouts').scrollIntoView({ behavior: 'smooth' })">Layouts</button>
-  </div>
+    <div class="project-jump" role="navigation" aria-label="Jump to section">
+      <button type="button" class="project-jump-btn" data-jump="sw-schematics">Schematics</button>
+      <button type="button" class="project-jump-btn" data-jump="sw-layout">Layout</button>
+      <button type="button" class="project-jump-btn" data-jump="sw-design-details">Design Details</button>
+      <button type="button" class="project-jump-btn" data-jump="sw-results">Results</button>
+    </div>
 
-  <!-- Main hero 3D / top view -->
-  <figure class="media">
-    <img src="steeringtop.png" alt="Steering Wheel PCB Top View">
-    <figcaption>Steering Wheel PCB — Top View - REV.B</figcaption>
-    <img src="steeringbot.png" alt="Steering Wheel PCB Bottom View">
-    <figcaption>Steering Wheel PCB — Bottom View - REV.B</figcaption>
-  </figure>
+    <figure class="media" style="width: min(1250px, 90vw); margin-left: 50%; transform: translateX(-50%);">
+      <img src="steeringtop.png" alt="Steering Wheel PCB Top View" style="width: 100%; height: auto; display: block;">
+      <figcaption>Final Design — Top</figcaption>
+    </figure>
 
-  <section class="project-section">
-    <h2>Overview</h2>
-    <p>Designed and manufactured a custom 4-layer Steering Wheel PCB (SWB) serving as the primary driver-to-vehicle control interface on our Formula SAE race car.</p>
-    <p>Consolidates driver rotary switches, paddle inputs, and precision strain-gauge load cells onto a compact, noise-immune board mounted directly to the steering column quick-release.</p>
-  </section>
+    <figure class="media" style="width: min(1250px, 90vw); margin-left: 50%; transform: translateX(-50%); margin-top: 2rem;">
+      <img src="steeringbot.png" alt="Steering Wheel PCB Bottom View" style="width: 100%; height: auto; display: block;">
+      <figcaption>Final Design — Bottom</figcaption>
+    </figure>
 
-  <section class="project-section">
-    <h2>What I Did</h2>
-    <p>Owned end-to-end schematic capture, analog front-end simulation in LTspice, 4-layer PCB layout in Altium Designer, and bench/vehicle validation.</p>
-    <ul>
-      <li>Designed low-noise op-amp gain and filtering stages simulated in LTspice for paddle load cells, improving signal-to-noise ratio (SNR) by 9%</li>
-      <li>Integrated 6 quadrature encoders and I2C I/O expanders to capture driver inputs for real-time torque vectoring and regenerative braking maps</li>
-      <li>Routed a 4-layer stackup with dedicated ground planes and differential/isolated routing to reject ignition and inverter switching EMI</li>
-      <li>Validated analog gain linearity, encoder debouncing, and bus integrity on the bench via oscilloscope before vehicle integration</li>
-    </ul>
-  </section>
+    <section class="project-section">
+      <h2>Overview</h2>
+      <ul>
+        <li>4-layer PCB with dedicated ground planes and differential/isolated routing to reject ignition and inverter switching EMI</li>
+        <li>Low-noise op-amp gain and filtering stages for paddle load cells, simulated in LTspice</li>
+        <li>6 quadrature encoders and I2C I/O expanders aggregating driver rotary switches and paddle inputs</li>
+        <li>Owned end-to-end schematic capture, analog front-end simulation, PCB layout, and bench/vehicle validation</li>
+      </ul>
+    </section>
 
-  <section class="project-section">
-    <h2>Design Details</h2>
-    <p>To handle high-resolution driver adjustments without bloating the steering column wire harness, the board aggregates discrete buttons and 6 quadrature encoders over I2C I/O expanders alongside conditioned analog load-cell channels. Multi-stage RC filtering and precision op-amp gain stages condition millivolt-level bridge outputs prior to ADC sampling.</p>
-  </section>
+    <section class="project-section" id="sw-schematics">
+      <h2>Schematics</h2>
+    </section>
 
-  <section class="project-section">
-    <h2>Results</h2>
-    <p>Successfully manufactured, brought up, and integrated onto the Formula SAE race car, delivering a 9% load-cell SNR improvement and reliable real-time driver control over torque vectoring and regenerative braking.</p>
-  </section>
-
-  <!-- Schematics Section (add your steering schematic PNGs here when uploaded) -->
-  <section class="project-section" id="sw-schematics">
-    <h2>Schematics</h2>
     <div class="gallery" style="display: flex; flex-direction: column; gap: 2rem;">
       <figure class="media">
         <img src="s1.png" alt="a">
@@ -1069,13 +1061,9 @@
         <figcaption>Steering Wheel PCB — Top</figcaption>
       </figure>
     </div>
-  </section>
 
-  <!-- Layouts Section (top-down stacked just like Data Acquisition) -->
-  <section class="project-section" id="sw-layouts">
-    <h2>Layouts</h2>
-    <div class="gallery" style="display: flex; flex-direction: column; gap: 2rem;">
-      
+    <section class="project-section" id="sw-layout">
+      <h2>Layout</h2>
      <figure class="media">
         <img src="s8.png" alt="a">
         <figcaption>Steering Wheel PCB — Top</figcaption>
@@ -1092,11 +1080,37 @@
         <img src="s11.png" alt="a">
         <figcaption>Steering Wheel PCB — Top</figcaption>
       </figure>
-     
-  
-    </div>
-  </section>
-</article>
+    </section>
+
+    <figure class="media">
+      <img src="steeringtop.png" alt="Steering Wheel PCB Top Layout">
+      <figcaption>Top Layer</figcaption>
+    </figure>
+    <figure class="media">
+      <img src="steeringbot.png" alt="Steering Wheel PCB Bottom Layout">
+      <figcaption>Bottom Layer</figcaption>
+    </figure>
+
+    <section class="project-section" id="sw-design-details">
+      <h2>Design Details</h2>
+      <ul>
+        <li>Multi-stage RC filtering and precision op-amp gain stages condition millivolt-level bridge outputs prior to ADC sampling</li>
+        <ul>
+          <li>Improved load-cell signal-to-noise ratio (SNR) by 9% based on LTspice simulation</li>
+        </ul>
+        <li>Aggregated discrete buttons and 6 quadrature encoders over I2C I/O expanders to avoid bloating the steering column wire harness</li>
+        <li>Validated analog gain linearity, encoder debouncing, and bus integrity on the bench via oscilloscope before vehicle integration</li>
+      </ul>
+    </section>
+
+    <section class="project-section" id="sw-results">
+      <h2>Results</h2>
+      <p>Successfully manufactured, brought up, and integrated onto the Formula SAE race car, delivering a 9% load-cell SNR improvement and reliable real-time driver control over torque vectoring and regenerative braking.</p>
+    </section>
+
+  </article>
+
+
 
 </div>
 
