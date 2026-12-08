@@ -981,90 +981,82 @@
   </article>
 
   <!-- ───────── PROJECT 2: STEERING WHEEL PCB ───────── -->
-  <article class="project-page" data-project="steering-wheel" hidden>
-    <a class="project-close" href="#projects">← Back to projects</a>
+  <!-- ───────── PROJECT 2: STEERING WHEEL PCB ───────── -->
+<article class="project-page" data-project="steering-wheel" hidden>
+  <a class="project-close" href="#projects">← Back to projects</a>
 
-    <h1 class="project-title">Steering Wheel PCB</h1>
-    <p class="project-tagline">
-      [PLACEHOLDER: one or two sentences summing up the project: what it is and why it matters.]
-    </p>
+  <h1 class="project-title">Formula SAE Steering Wheel PCB</h1>
+  <p class="project-tagline">Custom 4-layer driver interface and telemetry board integrating load cells, quadrature encoders, and I2C I/O expanders for real-time torque vectoring and regenerative braking control.</p>
 
-    <dl class="project-meta">
-      <div><dt>Role</dt><dd>[Your role]</dd></div>
-      <div><dt>Timeline</dt><dd>[Month Year – Month Year]</dd></div>
-      <div><dt>Team</dt><dd>[Solo / team of N]</dd></div>
-      <div><dt>Tools</dt><dd>[Altium Designer, LTspice, …]</dd></div>
-    </dl>
+  <dl class="project-meta">
+    <div><dt>Role</dt><dd>Electrical Hardware Lead</dd></div>
+    <div><dt>Timeline</dt><dd>August 2024 - Present</dd></div>
+    <div><dt>Team</dt><dd>Formula SAE Electrical</dd></div>
+    <div><dt>Tools</dt><dd>Altium Designer, LTspice, Oscilloscope</dd></div>
+  </dl>
 
-    <!-- Main hero image -->
-    <figure class="media">
-      <div class="ph">
-        <strong>HERO IMAGE PLACEHOLDER</strong>
-        <span>Replace this box with an &lt;img&gt; tag, e.g. images/projects/steering-wheel/hero.jpg</span>
-      </div>
-      <figcaption>[Caption: e.g. "Steering wheel PCB mounted in the car"]</figcaption>
-    </figure>
+  <!-- Quick jump buttons (matching Data Acquisition) -->
+  <div style="display: flex; gap: 0.75rem; margin: 1.25rem 0;">
+    <button type="button" class="toggle-btn" onclick="document.getElementById('sw-schematics').scrollIntoView({ behavior: 'smooth' })">Schematics</button>
+    <button type="button" class="toggle-btn" onclick="document.getElementById('sw-layouts').scrollIntoView({ behavior: 'smooth' })">Layouts</button>
+  </div>
 
-    <section class="project-section">
-      <h2>Overview</h2>
-      <p>[PLACEHOLDER: What does this board do? How does it fit into the car's control system?]</p>
-      <p>[PLACEHOLDER: Add more paragraphs as needed.]</p>
-    </section>
+  <!-- Main hero 3D / top view -->
+  <figure class="media">
+    <img src="steeringtop.png" alt="Steering Wheel PCB Top View">
+    <figcaption>Steering Wheel PCB — Top View</figcaption>
+  </figure>
 
-    <section class="project-section">
-      <h2>What I Did</h2>
-      <p>[PLACEHOLDER: Describe your part: schematic, layout, signal conditioning, testing…]</p>
-      <ul>
-        <li>[Key point or design decision #1]</li>
-        <li>[Key point or design decision #2]</li>
-        <li>[Key point or design decision #3]</li>
-      </ul>
-    </section>
+  <section class="project-section">
+    <h2>Overview</h2>
+    <p>Designed and manufactured a custom 4-layer Steering Wheel PCB (SWB) serving as the primary driver-to-vehicle control interface on our Formula SAE race car.</p>
+    <p>Consolidates driver rotary switches, paddle inputs, and precision strain-gauge load cells onto a compact, noise-immune board mounted directly to the steering column quick-release.</p>
+  </section>
 
-    <!-- Image gallery: add or remove <figure> blocks as you like -->
-    <div class="gallery">
+  <section class="project-section">
+    <h2>What I Did</h2>
+    <p>Owned end-to-end schematic capture, analog front-end simulation in LTspice, 4-layer PCB layout in Altium Designer, and bench/vehicle validation.</p>
+    <ul>
+      <li>Designed low-noise op-amp gain and filtering stages simulated in LTspice for paddle load cells, improving signal-to-noise ratio (SNR) by 9%</li>
+      <li>Integrated 6 quadrature encoders and I2C I/O expanders to capture driver inputs for real-time torque vectoring and regenerative braking maps</li>
+      <li>Routed a 4-layer stackup with dedicated ground planes and differential/isolated routing to reject ignition and inverter switching EMI</li>
+      <li>Validated analog gain linearity, encoder debouncing, and bus integrity on the bench via oscilloscope before vehicle integration</li>
+    </ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Design Details</h2>
+    <p>To handle high-resolution driver adjustments without bloating the steering column wire harness, the board aggregates discrete buttons and 6 quadrature encoders over I2C I/O expanders alongside conditioned analog load-cell channels. Multi-stage RC filtering and precision op-amp gain stages condition millivolt-level bridge outputs prior to ADC sampling.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Results</h2>
+    <p>Successfully manufactured, brought up, and integrated onto the Formula SAE race car, delivering a 9% load-cell SNR improvement and reliable real-time driver control over torque vectoring and regenerative braking.</p>
+  </section>
+
+  <!-- Schematics Section (add your steering schematic PNGs here when uploaded) -->
+  <section class="project-section" id="sw-schematics">
+    <h2>Schematics</h2>
+    <div class="gallery" style="display: flex; flex-direction: column; gap: 2rem;">
+      <!-- Paste steering schematic <figure class="media"> blocks here -->
+    </div>
+  </section>
+
+  <!-- Layouts Section (top-down stacked just like Data Acquisition) -->
+  <section class="project-section" id="sw-layouts">
+    <h2>Layouts</h2>
+    <div class="gallery" style="display: flex; flex-direction: column; gap: 2rem;">
       <figure class="media">
-        <div class="ph"><strong>IMAGE 1</strong><span>Schematic screenshot</span></div>
-        <figcaption>[Caption]</figcaption>
+        <img src="steeringtop.png" alt="Steering Wheel PCB Top Layout">
+        <figcaption>Steering Wheel PCB — Top</figcaption>
       </figure>
       <figure class="media">
-        <div class="ph"><strong>IMAGE 2</strong><span>PCB layout / 3D view</span></div>
-        <figcaption>[Caption]</figcaption>
-      </figure>
-      <figure class="media">
-        <div class="ph"><strong>IMAGE 3</strong><span>Assembled board / on the vehicle</span></div>
-        <figcaption>[Caption]</figcaption>
-      </figure>
-      <figure class="media">
-        <div class="ph"><strong>IMAGE 4</strong><span>Test data / plots</span></div>
-        <figcaption>[Caption]</figcaption>
+        <img src="steeringbot.png" alt="Steering Wheel PCB Bottom Layout">
+        <figcaption>Steering Wheel PCB — Bottom</figcaption>
       </figure>
     </div>
-
-    <section class="project-section">
-      <h2>Design Details</h2>
-      <p>[PLACEHOLDER: Technical depth: encoder interfaces, load cell signal conditioning, ADC choice, CAN messaging, how the data feeds torque vectoring and regenerative braking.]</p>
-    </section>
-
-    <section class="project-section">
-      <h2>Results</h2>
-      <p>[PLACEHOLDER: What happened? Numbers help: resolution, latency, noise, how it performed on the car.]</p>
-    </section>
-
-    <section class="project-section">
-      <h2>What I Learned</h2>
-      <p>[PLACEHOLDER: What would you do differently? What did you take away?]</p>
-    </section>
-
-    <section class="project-section">
-      <h2>Links</h2>
-      <div class="project-links">
-        <a href="#" target="_blank">Schematic (PDF)</a>
-        <a href="#" target="_blank">GitHub</a>
-        <a href="#" target="_blank">Demo video</a>
-      </div>
-    </section>
-  </article>
+  </section>
+</article>
 
 </div>
 
